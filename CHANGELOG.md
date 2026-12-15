@@ -11,6 +11,8 @@ See [keep a changelog](https://keepachangelog.com/en/1.1.0/) for information abo
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-15
+
 - Add the `itkdev.language` configuration key and the optional `lang` parameter on `GET /sign?action=sign`.
   The default language of the signing client changes from English to Danish. Set `itkdev.language: en` to keep English.
 
