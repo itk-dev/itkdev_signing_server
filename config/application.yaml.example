@@ -54,3 +54,5 @@ itkdev:
   # Enable the /test page for manual signing verification.
   # Do NOT enable in production.
   test-page-enabled: false
+  # Default language of the signing client: da, en or kl
+  language: da

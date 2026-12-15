@@ -194,6 +194,7 @@
           <tr><td><code>uri</code></td><td>string</td><td>Base64-encoded URL of the PDF to sign.</td></tr>
           <tr><td><code>forward_url</code></td><td>string</td><td>Base64-encoded URL to redirect to after signing.</td></tr>
           <tr><td><code>hash</code></td><td>string</td><td>SHA-1 HMAC: <code>sha1(salt + forward_url)</code> for request validation.</td></tr>
+          <tr><td><code>lang</code></td><td>string</td><td>Optional. Language of the signing client: <code>da</code>, <code>en</code> or <code>kl</code>. Default: the configured <code>itkdev.language</code>.</td></tr>
         </tbody>
       </table>
       <h3>Example</h3>

@@ -1,5 +1,6 @@
 package dk.itkdev.signing.config;
 
+import dk.gov.nemlogin.signing.model.Language;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
@@ -16,6 +17,7 @@ public class ItkdevProperties {
     private String sourceDocumentsDir = "./signers-documents/";
     private boolean debug = false;
     private boolean testPageEnabled = false;
+    private Language language = Language.da;
 
     public String getHashSalt() {
         return hashSalt;
@@ -63,5 +65,13 @@ public class ItkdevProperties {
 
     public void setTestPageEnabled(boolean testPageEnabled) {
         this.testPageEnabled = testPageEnabled;
+    }
+
+    public Language getLanguage() {
+        return language;
+    }
+
+    public void setLanguage(Language language) {
+        this.language = language;
     }
 }

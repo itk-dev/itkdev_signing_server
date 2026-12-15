@@ -29,3 +29,4 @@ itkdev:
   source-documents-dir: ./signers-documents/
   debug: false
   test-page-enabled: false
+  language: da

@@ -71,7 +71,7 @@ public class TestController {
         session.setAttribute(SESSION_FILENAME, filename);
 
         // Generate signing payload
-        SigningPayloadDTO signingPayload = signingService.generateSigningPayload(filename);
+        SigningPayloadDTO signingPayload = signingService.generateSigningPayload(filename, signingService.resolveLanguage(null));
 
         model.addAttribute("signingPayload", signingPayload);
         model.addAttribute("signingClientUrl", signingService.getSigningClientUrl());

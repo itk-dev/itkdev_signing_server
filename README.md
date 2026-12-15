@@ -101,6 +101,7 @@ Configuration is split into two namespaces in `config/application.yaml`:
 | `source-documents-dir` | Directory for storing fetched source PDFs. | `./signers-documents/` |
 | `debug` | Enable debug logging. | `false` |
 | `test-page-enabled` | Enable the `/test` page for manual signing verification. Do **not** enable in production. | `false` |
+| `language` | Default language of the signing client: `da`, `en` or `kl`. The `lang` request parameter overrides it. | `da` |
 
 **NOTE:** If `allowed-domains` is empty, all domains are allowed. This is not
 recommended for production.
@@ -136,7 +137,7 @@ query parameter:
 | Action | Description |
 |--------|-------------|
 | `getcid` | Health check — returns a correlation ID |
-| `sign` | Initiate signing (requires `uri`, `forward_url`, `hash`) |
+| `sign` | Initiate signing (requires `uri`, `forward_url`, `hash`; optional `lang`) |
 | `result` | Redirect to `forward_url` after successful signing |
 | `cancel` | Redirect to `forward_url` after cancellation |
 | `download` | Download the signed PDF (one-time; file deleted after download) |

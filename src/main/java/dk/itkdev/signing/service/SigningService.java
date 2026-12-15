@@ -137,9 +137,25 @@ public class SigningService {
     }
 
     /**
+     * Resolve the signing client language.
+     *
+     * @param lang the requested language (da, en or kl), or null/empty for the configured default
+     */
+    public Language resolveLanguage(String lang) {
+        if (lang == null || lang.isEmpty()) {
+            return properties.getLanguage();
+        }
+        try {
+            return Language.valueOf(lang.toLowerCase(Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Invalid lang given (" + lang + "). Valid values: da, en, kl.");
+        }
+    }
+
+    /**
      * Generate a signing payload for a locally stored PDF.
      */
-    public SigningPayloadDTO generateSigningPayload(String filename) throws Exception {
+    public SigningPayloadDTO generateSigningPayload(String filename, Language language) throws Exception {
         Path pdfPath = Paths.get(properties.getSourceDocumentsDir()).resolve(filename);
         byte[] pdfData = Files.readAllBytes(pdfPath);
 
@@ -154,7 +170,7 @@ public class SigningService {
         SignatureParameters signatureParameters = SignatureParameters.builder()
                 .setFlowType(FlowType.ServiceProvider)
                 .setEntityID(entityID)
-                .setPreferredLanguage(Language.valueOf(Locale.ENGLISH))
+                .setPreferredLanguage(language)
                 .setReferenceText(filename)
                 .setDocumentFormat(document.getFormat())
                 .setSignatureFormat(SignatureFormat.PAdES)

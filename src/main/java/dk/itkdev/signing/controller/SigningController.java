@@ -1,6 +1,7 @@
 package dk.itkdev.signing.controller;
 
 import dk.gov.nemlogin.signing.dto.SigningPayloadDTO;
+import dk.gov.nemlogin.signing.model.Language;
 import dk.itkdev.signing.config.ItkdevProperties;
 import dk.itkdev.signing.service.SigningService;
 import jakarta.servlet.http.HttpSession;
@@ -43,13 +44,14 @@ public class SigningController {
             @RequestParam(name = "forward_url", required = false) String forwardUrl,
             @RequestParam(required = false) String hash,
             @RequestParam(required = false) String file,
+            @RequestParam(required = false) String lang,
             HttpSession session,
             Model model) {
 
         try {
             return switch (action) {
                 case "getcid" -> handleGetCid();
-                case "sign" -> handleSign(uri, forwardUrl, hash, session, model);
+                case "sign" -> handleSign(uri, forwardUrl, hash, lang, session, model);
                 case "result" -> handleResult(file, "result", session);
                 case "cancel" -> handleResult(file, "cancel", session);
                 case "download" -> handleDownload(file);
@@ -66,7 +68,7 @@ public class SigningController {
         return ResponseEntity.ok(Map.of("cid", cid));
     }
 
-    private String handleSign(String uri, String forwardUrl, String hash,
+    private String handleSign(String uri, String forwardUrl, String hash, String lang,
                               HttpSession session, Model model) throws Exception {
         if (uri == null || uri.isEmpty()) {
             throw new IllegalArgumentException("Parameter uri is required.");
@@ -77,6 +79,8 @@ public class SigningController {
         if (hash == null || hash.isEmpty()) {
             throw new IllegalArgumentException("Parameter hash is required.");
         }
+
+        Language language = signingService.resolveLanguage(lang);
 
         // Decode forward_url from base64 and validate hash
         String decodedForwardUrl = new String(Base64.getDecoder().decode(forwardUrl));
@@ -97,7 +101,7 @@ public class SigningController {
         session.setAttribute(SESSION_FILENAME, filename);
 
         // Generate signing payload
-        SigningPayloadDTO signingPayload = signingService.generateSigningPayload(filename);
+        SigningPayloadDTO signingPayload = signingService.generateSigningPayload(filename, language);
 
         // Build model for the signing page
         model.addAttribute("signingPayload", signingPayload);
