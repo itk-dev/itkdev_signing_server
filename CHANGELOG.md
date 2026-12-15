@@ -11,7 +11,7 @@ See [keep a changelog](https://keepachangelog.com/en/1.1.0/) for information abo
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-11-26
+## [1.0.0] - 2026-12-15
 
 - Upgrade the NemLog-In SignSDK from 2.0.2 to 2.0.11.
 - Upgrade Spring Boot from 3.5.14 to 4.1.3.
